@@ -1,0 +1,52 @@
+# 确定非法的数据包总是立即丢弃；以下阈值主要控制洪泛。
+coordinate:
+  max-xz: 29999984.0
+  min-y: -2048.0
+  max-y: 2048.0
+  # 兼容延迟、扩展触及和辅助模组；非有限值及世界边界仍严格拒绝。
+  max-interact-distance: 32.0
+
+# 高兼容档：覆盖原版操作及一键整理、连点、自动补货、配方和移动辅助的常见峰值。
+# 持续超过这些高阈值时才按洪泛处理。
+limits:
+  movement-per-second: 400
+  movement-burst: 80
+  movement-burst-window-millis: 100
+  vehicle-per-second: 240
+  interact-per-second: 240
+  interact-burst: 48
+  interact-burst-window-millis: 100
+  inventory-per-second: 400
+  action-per-second: 300
+  carried-item-per-second: 240
+  swing-per-second: 300
+  recipe-per-second: 160
+  command-per-second: 30
+  command-suggestion-per-second: 60
+  command-max-length: 2048
+  command-max-complexity: 240
+  keepalive-per-second: 80
+
+response:
+  # 单纯速率尖峰每次记 5 分；确定非法字段仍立即断开。
+  violation-score-to-kick: 30
+  score-decay-per-second: 3
+  log-cooldown-seconds: 10
+  disconnect-message: "连接包含异常数据，已由服务器防护拦截。"
+  # 可用变量：%player% %uuid% %ip% %reason%
+  commands: []
+
+# Region Tick 超时后，插件写入强制落盘事务并以退出码 72 熔断 JVM。
+# 世界回滚由 FoliaRecoverySupervisor.ps1 在 JVM 完全退出后执行。
+recovery:
+  enabled: true
+  tick-timeout-seconds: 15
+  attribution-window-seconds: 10
+  # 定时检查点会正常停服；仅在使用 FoliaRecoverySupervisor.ps1 启动时手动开启。
+  scheduled-checkpoints-enabled: false
+  offline-checkpoint-interval-minutes: 30
+  retained-checkpoints: 3
+  halt-exit-code: 72
+  quarantine-trigger-candidate: true
+  max-consecutive-recoveries: 3
+  recovery-loop-window-seconds: 300

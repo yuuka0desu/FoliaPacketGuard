@@ -1,0 +1,17 @@
+name: FoliaPacketGuard
+version: '${project.version}'
+main: dev.foliapacketguard.FoliaPacketGuardPlugin
+api-version: '1.21'
+author: OpenAI
+load: STARTUP
+folia-supported: true
+description: 在入站网络阶段拦截异常坐标与数据包洪泛
+commands:
+  foliapacketguard:
+    description: FoliaPacketGuard 管理命令
+    usage: /foliapacketguard <reload|status|inspect|recovery>
+    aliases: [fpg]
+    permission: foliapacketguard.admin
+permissions:
+  foliapacketguard.admin:
+    default: op
